@@ -1,29 +1,39 @@
 # node7-wardrobe
 
-Ox_lib wardrobe toggles and outfit menu for the NODE7 RedM stack.
+Saved outfit management for the NODE7 RedM framework.
 
-## Requirements
+## Scope
 
-- ox_lib
-- node7-appearance
+This resource only:
 
-This resource does not use NUI, node7-menu-base, node7-clothing, charselect, or respawn logic.
+- lists saved outfits;
+- saves the currently equipped clothing as an outfit;
+- equips saved outfits;
+- renames saved outfits;
+- deletes saved outfits.
 
-## Commands
+It does not register `/mask`, `/bandana`, `/hat`, `/dress`, `/undress`, individual clothing toggle commands, wearable-state commands, or RSG wardrobe compatibility events.
+
+## Command
 
 - `/wardrobe`
-- `/dress`
-- `/undress`
-- `/hat`, `/shirt`, `/pants`, `/boots`, `/coat`, `/vest`, and other RSG-style clothing toggles
+
+## Dependencies
+
+- `oxmysql`
+- `ox_lib`
+- `node7-core`
+- `node7-appearance`
+
+`node7-barbers` is optional. When running, paid barber state is restored after an outfit is equipped.
 
 ## Start order
 
 ```cfg
-ensure ox_lib
 ensure oxmysql
+ensure ox_lib
 ensure node7-core
 ensure node7-appearance
+ensure node7-barbers
 ensure node7-wardrobe
 ```
-
-Start `node7-wardrobe` after `node7-appearance` so it owns the wardrobe commands.
